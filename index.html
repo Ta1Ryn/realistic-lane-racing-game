@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0d0e" />
+    <meta name="description" content="Шашки по прямой: гонки по трассе, обгоны, встречка, гараж с тюнингом и дуэль на двоих" />
+    <title>Шашки по прямой</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Сторожевой таймер: если приложение не смонтировалось (нет WebGL2, битый кэш),
+      // показываем объяснение вместо чёрного экрана. SDK Яндекса сюда НЕ ставим:
+      // синхронный внешний скрипт вешает превью при плохой сети, он грузится асинхронно из кода.
+      window.__bootWatchdog = setTimeout(function () {
+        var r = document.getElementById("root");
+        if (r && !r.children.length) {
+          var d = document.createElement("div");
+          d.style.cssText =
+            "position:fixed;inset:0;display:grid;place-items:center;background:#0b0d0e;color:#f4f6f2;font-family:sans-serif;padding:24px;text-align:center;font-size:19px;line-height:1.45;z-index:99";
+          d.textContent =
+            "Игра не загрузилась. Нужен браузер с поддержкой WebGL2 (Chrome, Edge, Firefox, Safari 15+). Обновите страницу; если не помогло — отключите блокировщик рекламы для этой страницы.";
+          document.body.appendChild(d);
+        }
+      }, 30000);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
